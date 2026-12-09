@@ -10,6 +10,7 @@ import { t, pick, clock, lang, setLang } from './i18n'
 import { drawHud, resetHud, toast } from './ui/hud'
 import { hide, showTitle, showRide, showEnd } from './ui/screens'
 import { saveStars } from './ui/save'
+import { report, guardTouch } from './ui/guard'
 
 const cv = document.getElementById('cv') as HTMLCanvasElement
 const g = cv.getContext('2d')!
@@ -126,16 +127,25 @@ function draw(time: number) {
 }
 
 let lastT = performance.now()
+// The next frame is booked first, so one bad frame can never freeze the game.
+let shown = false
 function frame(now: number) {
+  requestAnimationFrame(frame)
   const dt = Math.min(0.05, (now - lastT) / 1000)
   lastT = now
-  game.update(dt)
-  fx.update(dt)
-  draw(now / 1000)
-  if (game.phase !== 'title') drawHud(game)
-  setMood()
-  requestAnimationFrame(frame)
+  try {
+    game.update(dt)
+    fx.update(dt)
+    draw(now / 1000)
+    if (game.phase !== 'title') drawHud(game)
+    setMood()
+  } catch (err) {
+    if (!shown) report(err)
+    shown = true
+  }
 }
+
+guardTouch(stage)
 
 // Input: everything inside the stage goes to the step's mini-game, in disc units.
 function disc(e: PointerEvent): [number, number] {
