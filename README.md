@@ -26,10 +26,10 @@ Delay borrows from the future; the commute is fixed; and when you are short, the
 | Step | What you do |
 | --- | --- |
 | Wash up | Tap the bubbles. Each pop plays the next note of a tune. |
-| Breakfast | Turn the bowl around the rim to catch the crumbs. |
-| Bathroom | Hold to fill the circle. Let go inside the ring. |
-| Get dressed | Three rings spin. Tap when the color under ▼ matches today's outfit. |
-| Commute | Tap to switch lanes. Red lights slow you down. Green lights carry you. |
+| Breakfast | The pan flips toast, eggs and cereal. Turn the bowl around the rim to catch them. |
+| Bathroom | Hold to pull the toilet paper. Let go at the scissors line. |
+| Get dressed | Three clothes rails turn: shirts, trousers, shoes. Tap when the piece under ▼ matches the figure. |
+| Commute | A round road around town. Tap to switch lanes. Cars slow you down, green lights carry you. |
 
 Keyboard: Space (tap / hold), arrow keys, D (Delay), Enter (Next).
 

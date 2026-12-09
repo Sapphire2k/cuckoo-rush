@@ -1,12 +1,14 @@
-// Get dressed: three rings spin. Tap when the color under the marker matches today's outfit.
-// Outer ring = top, middle = bottoms, inner = shoes.
+// Get dressed: three clothes rails turn. Tap when the piece under the marker matches
+// the one on the figure in the middle. Outer rail = shirts, middle = trousers, inner = shoes.
 
 import { sfx, SCALE, buzz } from '../audio/synth'
 import { fx } from '../render/fx'
+import { figure, hook, PIECES } from '../render/clothes'
 import { CREAM, LATE, rand, type Mini, type MiniOpts } from './types'
 
 const PALETTE = ['#ff94b8', '#6fe3d4', '#ffc46b', '#b9a3ff', '#7ee0a1']
-const RADII = [0.8, 0.6, 0.4]
+const RADII = [0.78, 0.57, 0.38]
+const SIZES = [0.085, 0.07, 0.065]
 const MARK = -Math.PI / 2
 
 interface Ring {
@@ -46,7 +48,7 @@ export function dress(o: MiniOpts): Mini {
       for (const r of rings) {
         r.shake = Math.max(0, r.shake - dt * 3)
         if (r.locked) {
-          // Settle the matched color right under the marker.
+          // Settle the matched piece right under the marker.
           const want = MARK - (r.colors.indexOf(outfit[rings.indexOf(r)]) + 0.5) * seg
           r.angle += Math.atan2(Math.sin(want - r.angle), Math.cos(want - r.angle)) * Math.min(1, dt * 10)
         } else if (r.pause > 0) r.pause -= dt
@@ -57,14 +59,21 @@ export function dress(o: MiniOpts): Mini {
       rings.forEach((r, i) => {
         const wob = r.shake ? Math.sin(time * 60) * r.shake * 0.03 : 0
         const active = !r.locked && rings.findIndex((x) => !x.locked) === i
+        // The rail, then one piece per slot (shirts and trousers on hangers).
+        g.strokeStyle = active ? 'rgba(255,243,214,0.4)' : 'rgba(255,243,214,0.14)'
+        g.lineWidth = (active ? 3 : 2) * px
+        g.beginPath()
+        g.arc(0, 0, RADII[i], 0, Math.PI * 2)
+        g.stroke()
+        const s = SIZES[i] * (active ? 1.12 : 1)
         r.colors.forEach((c, k) => {
-          const a0 = r.angle + k * seg + wob
-          g.strokeStyle = c
-          g.globalAlpha = r.locked ? (c === outfit[i] ? 1 : 0.12) : active ? 0.92 : 0.35
-          g.lineWidth = (active ? 26 : 20) * px
-          g.beginPath()
-          g.arc(0, 0, RADII[i], a0 + 0.05, a0 + seg - 0.05)
-          g.stroke()
+          const a = r.angle + (k + 0.5) * seg + wob
+          g.globalAlpha = r.locked ? (c === outfit[i] ? 1 : 0.12) : active ? 1 : 0.4
+          g.save()
+          g.translate(Math.cos(a) * RADII[i], Math.sin(a) * RADII[i])
+          if (i < 2) hook(g, s, px)
+          PIECES[i](g, s, c, px)
+          g.restore()
         })
       })
       g.globalAlpha = 1
@@ -76,21 +85,7 @@ export function dress(o: MiniOpts): Mini {
       g.lineTo(0.045, -1.0)
       g.closePath()
       g.fill()
-      g.strokeStyle = 'rgba(255,243,214,0.35)'
-      g.lineWidth = 1.5 * px
-      g.beginPath()
-      g.moveTo(0, -0.92)
-      g.lineTo(0, -0.28)
-      g.stroke()
-      // Today's outfit, in the middle: top, bottoms, shoes.
-      outfit.forEach((c, i) => {
-        g.fillStyle = c
-        g.globalAlpha = rings[i].locked ? 1 : 0.85
-        g.beginPath()
-        g.roundRect(-0.1, -0.12 + i * 0.085, 0.2, 0.06, 0.03)
-        g.fill()
-      })
-      g.globalAlpha = 1
+      figure(g, outfit, rings.map((r) => r.locked), px)
     },
     down() {
       const r = rings.find((x) => !x.locked)

@@ -5,6 +5,7 @@
 import { sfx, buzz } from '../audio/synth'
 import { fx } from '../render/fx'
 import { drawRunner } from '../render/runner'
+import { car, road, signal, town } from '../render/street'
 import { COLORS, GOOD, LATE, rand, type Mini, type MiniOpts } from './types'
 
 const LANES = [0.78, 0.5]
@@ -79,47 +80,20 @@ export function commute(o: MiniOpts, minutes: number): Mini {
       }
     },
     draw(g, px, time) {
-      g.setLineDash([6 * px, 10 * px])
-      g.lineDashOffset = -roll * 40
-      g.strokeStyle = 'rgba(255,243,214,0.14)'
-      g.lineWidth = 2 * px
-      for (const r of LANES) {
-        g.beginPath()
-        g.arc(0, 0, r, 0, Math.PI * 2)
-        g.stroke()
-      }
-      g.setLineDash([])
-      // The door you are running to: it comes around as you get close.
-      const doorA = HIT - (1 - dist) * Math.PI * 5
-      if (dist > 0.75) {
-        const x = Math.cos(doorA) * 0.64
-        const y = Math.sin(doorA) * 0.64
-        g.fillStyle = 'rgba(255,154,60,0.25)'
-        g.beginPath()
-        g.arc(x, y, 0.16, 0, Math.PI * 2)
-        g.fill()
-        g.fillStyle = COLORS.commute
-        g.beginPath()
-        g.roundRect(x - 0.05, y - 0.08, 0.1, 0.14, [0.05, 0.05, 0.01, 0.01])
-        g.fill()
-      }
+      road(g, px, roll)
+      town(g, px, dist, time)
       for (const t of things) {
         const r = LANES[t.lane]
-        const x = Math.cos(t.a) * r
-        const y = Math.sin(t.a) * r
-        const fade = Math.min(1, (t.a - SPAWN) * 3)
-        g.globalAlpha = fade
-        g.fillStyle = t.green ? GOOD : LATE
-        g.shadowColor = g.fillStyle
-        g.shadowBlur = 12
-        g.beginPath()
-        g.arc(x, y, t.green ? 0.045 : 0.06, 0, Math.PI * 2)
-        g.fill()
-        g.shadowBlur = 0
-        if (!t.green) {
-          g.fillStyle = 'rgba(20,10,30,0.6)'
-          g.fillRect(x - 0.03, y - 0.008, 0.06, 0.016)
+        g.globalAlpha = Math.min(1, (t.a - SPAWN) * 3)
+        g.save()
+        g.translate(Math.cos(t.a) * r, Math.sin(t.a) * r)
+        if (t.green) signal(g, 0.04, px, GOOD)
+        else {
+          // Oncoming: the nose points the way the road carries it, toward you.
+          g.rotate(t.a + Math.PI / 2)
+          car(g, 0.06, LATE)
         }
+        g.restore()
       }
       g.globalAlpha = 1
       const bob = rocket ? Math.sin(time * 18) * 0.008 : Math.abs(Math.sin(time * 12)) * -0.02

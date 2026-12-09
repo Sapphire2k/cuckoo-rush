@@ -1,6 +1,7 @@
 // The little cuckoo drawn on the canvas for the commute, with its ride.
 
 import type { RideKey } from '../games/types'
+import { rrect } from './shapes'
 
 const INK = '#141218'
 
@@ -26,7 +27,7 @@ export function drawRunner(g: CanvasRenderingContext2D, x: number, y: number, s:
   } else if (ride === 'taxi') {
     g.fillStyle = '#ffc46b'
     g.beginPath()
-    g.roundRect(-s * 1.3, s * 0.35, s * 2.6, s * 0.8, s * 0.35)
+    rrect(g, -s * 1.3, s * 0.35, s * 2.6, s * 0.8, s * 0.35)
     g.fill()
     g.fillStyle = INK
     for (const dx of [-0.75, 0.75]) {
