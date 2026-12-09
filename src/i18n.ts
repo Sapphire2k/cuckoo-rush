@@ -2,7 +2,7 @@
 
 const en = {
   title: 'Cuckoo',
-  subtitle: 'On the Dot',
+  subtitle: 'Rush',
   tagline: 'One morning, planned backward. Arrive on the dot.',
   how1: 'Each step is a slice of the clock. Finish it before the hand passes.',
   how2: 'Run over, and the steps after it get squeezed. Squeezed steps score less.',
@@ -71,11 +71,11 @@ const en = {
 export type Key = keyof typeof en
 
 const zh: Record<Key, string> = {
-  title: '酷酷踩点',
-  subtitle: 'Cuckoo · On the Dot',
+  title: '酷酷快跑',
+  subtitle: 'Cuckoo Rush',
   tagline: '从到达时间往回排的一个早晨。踩点到。',
   how1: '每个环节是表盘上的一段。指针走过之前做完它。',
-  how2: '超时了，后面的环节会被压缩，压缩的环节得分更少。',
+  how2: '超时会压缩后面的环节，压缩了得分就少。',
   how3: '通勤不会被压缩，只能换更快的交通工具。',
   start: '开始{d}',
   sound: '声音',
