@@ -31,7 +31,8 @@ export function drawHud(game: Game) {
 
   const s = game.cur
   const m = game.phase === 'play' ? game.mini : null
-  put('s-name', game.phase === 'intro' ? pick('dayLine', game.day) : `<i style="background:${COLORS[s.key]}"></i>${t(s.key)}`)
+  const tag = !m || game.spice === 1 ? '' : game.spice > 1 ? `<em class="tag hard">${t('tricky')}</em>` : `<em class="tag easy">${t('easy')}</em>`
+  put('s-name', game.phase === 'intro' ? pick('dayLine', game.day) : `<i style="background:${COLORS[s.key]}"></i>${t(s.key)}${tag}`)
   put('s-hint', m ? t(`${s.key}Hint` as Key) : '')
   if (m && s.key === 'commute') put('s-pips', `<span class="bar"><i style="width:${Math.round(m.progress() * 100)}%"></i></span>`)
   else if (m) put('s-pips', Array.from({ length: m.goal }, (_, i) => `<i class="${i < m.got ? 'on' : ''}" style="--c:${COLORS[s.key]}"></i>`).join(''))
@@ -54,6 +55,10 @@ export function toast(text: string) {
   const box = el('toast')
   box.textContent = text
   box.classList.add('show')
+  el('hud').classList.add('toasting')
   clearTimeout(toastTimer)
-  toastTimer = window.setTimeout(() => box.classList.remove('show'), 2200)
+  toastTimer = window.setTimeout(() => {
+    box.classList.remove('show')
+    el('hud').classList.remove('toasting')
+  }, 2200)
 }

@@ -61,8 +61,9 @@
 .toast {
   position: absolute;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom) + 92px);
-  transform: translate(-50%, 10px);
+  /* Over the top bar, so it never hides the step or the play. */
+  top: calc(env(safe-area-inset-top) + 10px);
+  transform: translate(-50%, -10px);
   max-width: calc(100% - 36px);
   padding: 10px 16px;
   border-radius: 14px;
@@ -77,6 +78,13 @@
 .toast.show {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+/* The toast sits where the day and score are, so they step aside while it shows. */
+.hud-c {
+  transition: opacity 0.2s;
+}
+.hud.toasting .hud-c {
+  opacity: 0;
 }
 
 .screen {

@@ -119,6 +119,7 @@ body::after {
   position: relative;
   flex: 1;
   min-height: 0;
+  margin: 0 -18px; /* the rooms run edge to edge */
   touch-action: none;
 }
 #cv {

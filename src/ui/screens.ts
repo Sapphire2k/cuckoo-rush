@@ -7,6 +7,8 @@ import { RIDES, type Ride } from '../core/rides'
 import type { Game } from '../core/game'
 import { PLAN } from '../core/plan'
 import { loadBest, isOpen } from './save'
+import { streak } from '../core/streak'
+import { EVENTS } from '../core/events'
 
 const $screen = document.getElementById('screen')!
 
@@ -62,12 +64,13 @@ export function showRide(game: Game, choose: (r: Ride) => void) {
   const rows = RIDES.map((r) => {
     const at = base + r.minutes
     const late = Math.round(at)
-    const can = r.cost <= game.score
+    const cost = game.cost(r)
+    const can = cost <= game.score
     const state = late >= 1 ? `<em class="bad">${t('late', { m: late })}</em>` : `<em class="good">${late >= -2 ? t('onTime') : t('spare', { m: -late })}</em>`
     return `<button class="ride" data-k="${r.key}" ${can ? '' : 'disabled'}>
       <span class="r-ico r-${r.key}"></span><b>${t(r.key as Key)}</b>
       <span class="r-at">${t('arriveAt', { t: clock(at) })} ${state}</span>
-      <span class="r-cost">${r.cost ? '−' + r.cost : t('free')}</span></button>`
+      <span class="r-cost">${cost ? '−' + cost : t('free')}</span></button>`
   }).join('')
   $screen.className = 'screen show sheet'
   $screen.innerHTML = `<div class="card"><h2>${t('rideTitle')}</h2><p class="muted">${t('rideSub')}</p>
@@ -111,7 +114,8 @@ export function showEnd(game: Game, a: EndActions) {
     ${e.skipped ? `<p class="warn">${t('skippedNote', { n: e.skipped })}</p>` : ''}
     ${strip(game)}
     <ul class="list">${rows}</ul>
-    <div class="totals"><div><b class="num">${game.score}</b><span>${t('points')}</span></div><div><b class="num">×${Math.max(1, Math.min(3, game.bestCombo))}</b><span>${t('bestCombo')}</span></div></div>
+    <div class="totals"><div><b class="num">${game.score}</b><span>${t('points')}</span></div><div><b class="num">${streak.best}</b><span>${t('bestStreak')}</span></div><div><b class="num">×${Math.max(1, Math.min(3, game.bestCombo))}</b><span>${t('bestCombo')}</span></div></div>
+    <p class="muted end-event">${game.event.icon} ${pick('events', EVENTS.findIndex((x) => x.key === game.event.key))}</p>
     ${friday ? `<p class="weekend">${t('weekend')}</p>` : ''}
     ${canNext ? `<button class="btn primary wide" id="e-next">${t('nextDay')}</button>` : ''}
     <div class="two"><button class="btn ghost" id="e-again">${t('again')}</button><button class="btn ghost" id="e-week">${t('week')}</button></div></div>`

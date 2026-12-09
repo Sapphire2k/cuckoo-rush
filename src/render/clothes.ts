@@ -69,7 +69,7 @@ export function figure(g: G, outfit: string[], on: boolean[], px: number) {
     [0, 0.175, 0.04],
   ]
   for (let i = 2; i >= 0; i--) {
-    g.globalAlpha = on[i] ? 1 : 0.32
+    g.globalAlpha = on[i] ? 1 : 0.75
     const [x, y, s] = place[i]
     if (i === 2) {
       for (const d of [-1, 1]) {

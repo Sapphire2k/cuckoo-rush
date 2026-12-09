@@ -5,7 +5,8 @@ A small game about one morning, planned backward. Arrive on the dot.
 The whole game is one clock face. Your morning is laid on it backward from the arrival time at 12 o'clock:
 wash up, breakfast, bathroom, get dressed, commute. Each step is a slice of the clock. The hand never stops.
 
-- **Finish a step before the hand leaves its slice.** Each step is a tiny one-finger game in the middle of the clock.
+- **Finish a step before the hand leaves its slice.** Each step is a one-finger game that fills the room;
+  the clock hangs on the wall above it while you play.
 - **Run over, and the steps after it get squeezed.** You can watch their slices shrink. A squeezed step gives you less time,
   and asks for a little less, but not as much less as the time it lost. Each step keeps at least half of its plan.
 - **Delay +5′** (twice a day) gives this step five more minutes, taken from the steps after it.
@@ -26,10 +27,19 @@ Delay borrows from the future; the commute is fixed; and when you are short, the
 | Step | What you do |
 | --- | --- |
 | Wash up | Tap the bubbles. Each pop plays the next note of a tune. |
-| Breakfast | The pan flips toast, eggs and cereal. Turn the bowl around the rim to catch them. |
-| Bathroom | Hold to pull the toilet paper. Let go at the scissors line. |
-| Get dressed | Three clothes rails turn: shirts, trousers, shoes. Tap when the piece under ▼ matches the figure. |
-| Commute | A round road around town. Tap to switch lanes. Cars slow you down, green lights carry you. |
+| Breakfast | The pan flips toast, eggs and cereal. Slide the bowl to catch them, and let the burnt toast drop. |
+| Bathroom | Hold to pull the toilet paper. Let go at the scissors line, which sometimes drifts. |
+| Get dressed | Three clothes rails slide past the mirror: shirts, trousers, shoes. Tap when the mirror matches the card. |
+| Commute | A three-lane road to the office. Tap left or right to switch lanes. Cars slow you down, green lights carry you, coffee is a bonus. |
+
+## Every morning is a little different
+
+- **Today's news.** Each day draws one event: sunny, rain, overslept, coffee, a cat on the counter, a ride sale, a lucky day.
+  It shows on the clock before you start and changes one or two rules for that day.
+- **Easy or tricky.** Each step rolls its own difficulty. Later days lean tricky.
+- **Streak.** Every hit adds to your streak and scores more than the last. A miss resets it. Gold pieces count double.
+- **Flow.** Five in a row and the clock slows down for a few seconds. Two clean steps in a row start the next one in Flow.
+- **The golden alarm.** Now and then a golden clock floats by. Tap it for Flow and bonus points.
 
 Keyboard: Space (tap / hold), arrow keys, D (Delay), Enter (Next).
 

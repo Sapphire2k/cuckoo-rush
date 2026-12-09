@@ -72,6 +72,14 @@ export function finishKind(arrival: number): Finish {
   return m >= -2 ? 'onTheDot' : 'early'
 }
 
+/** How a step went, from how far you got (`p`, 0..1) and when it ended. */
+export function resultOf(s: Step, p: number, now: number): Result {
+  if (s.key === 'commute') return 'done'
+  if (p < 1) return p >= 0.5 ? 'rushed' : 'skipped'
+  const left = (s.start! + s.len - now) / s.len
+  return left < 0 ? 'late' : left >= 0.3 ? 'perfect' : 'done'
+}
+
 /** Stars from lateness, minus one for each step you skipped. */
 export function starsFor(arrival: number, skipped: number): number {
   const m = Math.max(0, Math.round(arrival))

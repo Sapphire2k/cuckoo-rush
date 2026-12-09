@@ -89,8 +89,8 @@
 }
 .totals {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 14px 0;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 14px 0 4px;
 }
 .totals b {
   display: block;
@@ -99,6 +99,10 @@
 .totals span {
   font-size: 12px;
   color: var(--muted);
+}
+.end-event {
+  margin: 6px 0 14px;
+  font-size: 13px;
 }
 .weekend {
   color: var(--warm2);

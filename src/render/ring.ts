@@ -33,8 +33,9 @@ function spans(game: Game): { s: Step; t0: number; t1: number; state: 'past' | '
   return out
 }
 
-export function drawRing(g: CanvasRenderingContext2D, game: Game, R: number, time: number) {
-  const W = R * 0.085
+/** `thick` makes the slices bolder, for the small wall clock. */
+export function drawRing(g: CanvasRenderingContext2D, game: Game, R: number, time: number, thick = 1) {
+  const W = R * 0.085 * thick
   g.lineCap = 'round'
   // Track and minute ticks.
   g.strokeStyle = 'rgba(255,255,255,0.05)'

@@ -91,3 +91,22 @@
   color: var(--warm2);
   font-variant-numeric: tabular-nums;
 }
+
+/* Easy or tricky: the luck of the draw for this step. */
+.tag {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-style: normal;
+}
+.tag.hard {
+  background: rgba(255, 111, 142, 0.18);
+  color: var(--bad);
+}
+.tag.easy {
+  background: rgba(126, 224, 161, 0.16);
+  color: var(--good);
+}
