@@ -63,8 +63,7 @@ export function drawRing(g: CanvasRenderingContext2D, game: Game, R: number, tim
     const c = COLORS[s.key]
     g.save()
     if (state === 'past') {
-      g.globalAlpha = s.result === 'skipped' ? 0.18 : 0.38
-      if (s.result === 'skipped') g.setLineDash([W * 0.2, W * 0.5])
+      g.globalAlpha = 0.38
       g.strokeStyle = c
       g.lineWidth = W * 0.55
       slice(g, R, t0, t1)

@@ -32,7 +32,7 @@ const game = new Game({
   stepDone(s, pts) {
     const good = s.result === 'perfect' || s.result === 'done'
     if (good) happyUntil = performance.now() + 1100
-    const label = s.result === 'perfect' ? t('perfect') : s.result === 'late' ? t('lateR') : s.result === 'skipped' ? t('skipped') : s.result === 'rushed' ? t('rushed') : t('done')
+    const label = s.result === 'perfect' ? t('perfect') : s.result === 'late' ? t('lateR') : t('done')
     fx.say(0, 0, `${label}  +${pts}`, good ? '#fff3d6' : '#ff9fb2')
     perch.classList.remove('pop')
     void perch.offsetWidth
@@ -140,11 +140,9 @@ const lift = (e: PointerEvent) => {
 stageEl.addEventListener('pointerup', lift)
 stageEl.addEventListener('pointercancel', lift)
 document.getElementById('b-delay')!.onclick = () => game.delay()
-document.getElementById('b-next')!.onclick = () => game.next()
 addEventListener('keydown', (e) => {
   if (e.repeat || game.phase !== 'play') return
   if (e.key === 'd' || e.key === 'D') game.delay()
-  else if (e.key === 'Enter' || e.key === 'n') game.next()
   else game.mini?.key?.(e.key, true)
   if (e.key === ' ') e.preventDefault()
 })

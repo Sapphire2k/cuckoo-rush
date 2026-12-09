@@ -48,6 +48,8 @@ export function breakfast(o: MiniOpts): Mini {
     tip = 1
     sfx.tick(0.05)
   }
+  // Lets the WebKit play-through follow the food with real touches.
+  if (import.meta.env.DEV) Object.assign(window, { __peek: () => ({ bits, by: bowlY() }) })
 
   const m: Mini = {
     goal: goalFor(o.event === 'cat' ? 9 : 7, o),

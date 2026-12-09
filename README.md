@@ -7,10 +7,12 @@ wash up, breakfast, bathroom, get dressed, commute. Each step is a slice of the 
 
 - **Finish a step before the hand leaves its slice.** Each step is a one-finger game that fills the room;
   the clock hangs on the wall above it while you play.
+- **A step ends only when it's done.** There is no skipping. Finish early, and the spare minutes go to the steps after it.
 - **Run over, and the steps after it get squeezed.** You can watch their slices shrink. A squeezed step gives you less time,
   and asks for a little less, but not as much less as the time it lost. Each step keeps at least half of its plan.
-- **Delay +5′** (twice a day) gives this step five more minutes, taken from the steps after it.
-- **Next →** ends a step now. Half done is "rushed". Less than half is "skipped", and each skip costs a star.
+  **A squeezed step also scores less**, in proportion to the time it kept: squeezed to 70%, it pays 70%.
+- **Delay +5′** (twice a day) gives this step five more minutes, taken from the steps after it. It is free if you have
+  spare time; otherwise the later steps are squeezed and score less. A delayed step can't be perfect.
 - **The commute never shrinks.** If walking would make you late, you can spend points on a bike, a taxi, or a rocket.
 - The red slice after 12 is "late". Arrive within two minutes before 12 and you are **on the dot**.
 
@@ -41,7 +43,7 @@ Delay borrows from the future; the commute is fixed; and when you are short, the
 - **Flow.** Five in a row and the clock slows down for a few seconds. Two clean steps in a row start the next one in Flow.
 - **The golden alarm.** Now and then a golden clock floats by. Tap it for Flow and bonus points.
 
-Keyboard: Space (tap / hold), arrow keys, D (Delay), Enter (Next).
+Keyboard: Space (tap / hold), arrow keys, D (Delay).
 
 ## Run it
 

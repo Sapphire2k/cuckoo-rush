@@ -31,8 +31,11 @@ export function drawHud(game: Game) {
 
   const s = game.cur
   const m = game.phase === 'play' ? game.mini : null
-  const tag = !m || game.spice === 1 ? '' : game.spice > 1 ? `<em class="tag hard">${t('tricky')}</em>` : `<em class="tag easy">${t('easy')}</em>`
-  put('s-name', game.phase === 'intro' ? pick('dayLine', game.day) : `<i style="background:${COLORS[s.key]}"></i>${t(s.key)}${tag}`)
+  const spice = !m || game.spice === 1 ? '' : game.spice > 1 ? `<em class="tag hard">${t('tricky')}</em>` : `<em class="tag easy">${t('easy')}</em>`
+  // A squeezed step says so, with what its points are multiplied by.
+  const k = Math.round(game.keep * 100)
+  const squeeze = m && k < 100 ? `<em class="tag squeeze">${t('squeezed', { k })}</em>` : ''
+  put('s-name', game.phase === 'intro' ? pick('dayLine', game.day) : `<i style="background:${COLORS[s.key]}"></i>${t(s.key)}${spice}${squeeze}`)
   put('s-hint', m ? t(`${s.key}Hint` as Key) : '')
   if (m && s.key === 'commute') put('s-pips', `<span class="bar"><i style="width:${Math.round(m.progress() * 100)}%"></i></span>`)
   else if (m) put('s-pips', Array.from({ length: m.goal }, (_, i) => `<i class="${i < m.got ? 'on' : ''}" style="--c:${COLORS[s.key]}"></i>`).join(''))
@@ -41,12 +44,9 @@ export function drawHud(game: Game) {
   const commute = s.key === 'commute'
   const can = game.phase === 'play' && !commute
   const delayBtn = el('b-delay') as HTMLButtonElement
-  const nextBtn = el('b-next') as HTMLButtonElement
   delayBtn.disabled = !can || game.delays <= 0
-  nextBtn.disabled = !can
   put('b-delay-t', t('delay'))
   put('b-delay-p', [0, 1].map((i) => `<b class="${i < game.delays ? 'on' : ''}"></b>`).join(''))
-  put('b-next', t('next'))
   el('stage').classList.toggle('over', game.overtime)
 }
 

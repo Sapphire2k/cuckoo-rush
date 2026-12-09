@@ -83,7 +83,7 @@ function strip(game: Game) {
   const seg = (c: string, m: number, cls = '') => `<i class="${cls}" style="flex:${Math.max(0, m)} 0 0;background:${c}"></i>`
   const plan = game.steps.map((s, i) => seg(COLORS[s.key], PLAN[i][1])).join('') + seg('transparent', 15)
   const act =
-    game.steps.map((s) => seg(COLORS[s.key], (s.end ?? 0) - (s.start ?? 0), s.result === 'skipped' ? 'skip' : '')).join('') +
+    game.steps.map((s) => seg(COLORS[s.key], (s.end ?? 0) - (s.start ?? 0))).join('') +
     seg('transparent', Math.max(0, 15 - game.arrival))
   return `<div class="strip"><div class="row">${plan}</div><div class="row">${act}</div><span class="mark"></span></div>`
 }
@@ -99,9 +99,11 @@ export function showEnd(game: Game, a: EndActions) {
   const late = Math.max(0, Math.round(e.arrival))
   const title = e.kind === 'late' ? t('lateTitle', { m: late }) : t(e.kind)
   const sub = e.kind === 'late' ? t('subLate') : e.kind === 'early' ? t('subEarly', { m: -Math.round(e.arrival) }) : t('subDot')
-  const label: Record<string, Key> = { perfect: 'perfect', done: 'done', late: 'lateR', rushed: 'rushed', skipped: 'skipped' }
+  const label: Record<string, Key> = { perfect: 'perfect', done: 'done', late: 'lateR' }
+  // A squeezed step shows what its points were multiplied by.
+  const kept = (i: number) => (Math.round((game.keeps[i] ?? 1) * 100) < 100 ? `<small>${Math.round(game.keeps[i] * 100)}%</small>` : '')
   const rows = game.steps
-    .map((s, i) => `<li><i style="background:${COLORS[s.key]}"></i><span>${t(s.key)}</span><em class="r-${s.result}">${t(label[s.result ?? 'done'])}</em><b class="num">+${game.points[i] ?? 0}</b></li>`)
+    .map((s, i) => `<li><i style="background:${COLORS[s.key]}"></i><span>${t(s.key)}</span><em class="r-${s.result}">${t(label[s.result ?? 'done'])}${kept(i)}</em><b class="num">+${game.points[i] ?? 0}</b></li>`)
     .join('')
   const friday = game.day === 4 && e.stars >= 1
   const canNext = game.day < 4 && e.stars >= 1
@@ -111,7 +113,6 @@ export function showEnd(game: Game, a: EndActions) {
     <h2 class="end-title">${title}</h2>
     <p class="muted">${t('arrived')} ${clock(e.arrival)} · ${sub}</p>
     <div class="stars">${stars(e.stars)}</div>
-    ${e.skipped ? `<p class="warn">${t('skippedNote', { n: e.skipped })}</p>` : ''}
     ${strip(game)}
     <ul class="list">${rows}</ul>
     <div class="totals"><div><b class="num">${game.score}</b><span>${t('points')}</span></div><div><b class="num">${streak.best}</b><span>${t('bestStreak')}</span></div><div><b class="num">×${Math.max(1, Math.min(3, game.bestCombo))}</b><span>${t('bestCombo')}</span></div></div>

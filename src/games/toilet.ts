@@ -63,6 +63,8 @@ export function toilet(o: MiniOpts): Mini {
     }
     flash = 1
   }
+  // Lets the WebKit play-through let go at the right time with real touches.
+  if (import.meta.env.DEV) Object.assign(window, { __peek: () => ({ size, band, w: width() }) })
 
   const m: Mini = {
     goal: goalFor(3, o),

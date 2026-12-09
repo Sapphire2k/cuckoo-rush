@@ -1,7 +1,7 @@
 // One morning, played. The clock never stops while you play a step.
 // Overtime squeezes the steps after it; the commute only gets shorter with a faster ride.
 
-import { makeSteps, rebalance, ratio, finishKind, resultOf, starsFor, DELAY, START, type Finish, type Step } from './plan'
+import { makeSteps, rebalance, ratio, finishKind, resultOf, pointsFor, starsFor, DELAY, START, type Finish, type Step } from './plan'
 import { RIDES, type Ride } from './rides'
 import { makeMini } from '../games'
 import type { Mini } from '../games/types'
@@ -12,13 +12,13 @@ import { surprise } from '../games/surprise'
 
 export type Phase = 'title' | 'intro' | 'play' | 'ride' | 'end'
 
-export type Ending = { arrival: number; kind: Finish; stars: number; skipped: number; bonus: number }
+export type Ending = { arrival: number; kind: Finish; stars: number; bonus: number }
 
 export interface Hooks {
   phase(p: Phase): void
   stepDone(step: Step, points: number, index: number): void
   overtime(): void
-  toast(key: 'delayed' | 'noRoom' | 'walking' | 'onRoll'): void
+  toast(key: 'delayed' | 'delayedFree' | 'noRoom' | 'walking' | 'onRoll'): void
 }
 
 export class Game {
@@ -39,6 +39,11 @@ export class Game {
   event: DayEvent = rollEvent(0)
   /** This step's difficulty roll. */
   spice = 1
+  /** How much of its plan this step kept when it started (1 = not squeezed). Scales its points. */
+  keep = 1
+  /** Kept per step for the end screen. */
+  keeps: number[] = []
+  private delayed = false
   private intro = 0
   private warned = false
 
@@ -58,7 +63,7 @@ export class Game {
 
   begin(day: number) {
     Object.assign(this, { day, steps: makeSteps(), idx: 0, now: START, score: 0, combo: 0, bestCombo: 0, delays: 2, arrival: 0 })
-    Object.assign(this, { ride: RIDES[0], points: [], mini: null, ending: null, event: rollEvent(day) })
+    Object.assign(this, { ride: RIDES[0], points: [], keeps: [], mini: null, ending: null, event: rollEvent(day) })
     this.now += this.event.lateStart
     streak.reset()
     this.intro = 2.6
@@ -121,7 +126,8 @@ export class Game {
       return
     }
     s.start = this.now
-    this.warned = false
+    this.warned = this.delayed = false
+    this.keep = s.key === 'commute' ? 1 : Math.min(1, ratio(s))
     this.spice = rollSpice(this.day)
     this.mini = makeMini(s.key, { day: this.day, ratio: ratio(s), ride: this.ride.key, spice: this.spice, event: this.event.key }, s.len)
     surprise.arm(0.5)
@@ -150,34 +156,29 @@ export class Game {
     const s = this.cur
     if (this.phase !== 'play' || this.delays <= 0 || s.key === 'commute') return
     this.delays--
+    this.delayed = true
     s.len += DELAY
     this.warned = this.now > (s.start ?? 0) + s.len
     const before = this.arrival
     this.arrival = rebalance(this.steps, this.idx, this.curEnd())
-    this.hooks.toast(this.arrival > 0 && this.arrival >= before - 0.01 ? 'noRoom' : 'delayed')
+    const squeezed = this.steps.slice(this.idx + 1).some((f) => f.len < f.plan - 0.01)
+    this.hooks.toast(this.arrival > 0 && this.arrival >= before - 0.01 ? 'noRoom' : squeezed ? 'delayed' : 'delayedFree')
     sfx.chime(988, 0, 0.08)
   }
 
-  /** Next: end this step now, done or not. The commute can't be skipped. */
-  next() {
-    if (this.phase === 'play' && this.cur.key !== 'commute') this.finish()
-  }
-
+  /** A step ends only when it's done: there is no skipping. Overtime is the price. */
   private finish() {
     const s = this.cur
     s.end = this.now
-    const r = resultOf(s, this.mini!.progress(), this.now)
-    let pts = 0
-    if (r === 'perfect' || r === 'done') {
-      this.combo++
-      pts = (r === 'perfect' ? 150 : 100) * Math.min(3, this.combo)
-    } else {
-      if (s.key !== 'commute') this.combo = 0
-      pts = r === 'late' ? 50 : r === 'rushed' ? 30 : 0
-    }
+    // Done early: the unused minutes (a Delay included) go back to the steps after it.
+    this.arrival = rebalance(this.steps, this.idx, this.now)
+    const r = resultOf(s, this.now, this.delayed)
+    this.combo = r === 'late' ? 0 : this.combo + 1
     this.bestCombo = Math.max(this.bestCombo, this.combo)
+    const pts = pointsFor(r, Math.min(3, this.combo), this.keep)
     s.result = r
     this.points[this.idx] = pts
+    this.keeps[this.idx] = this.keep
     this.score += pts
     void (r === 'perfect' || r === 'done' ? sfx.done(r === 'perfect') : sfx.thud(0.15))
     this.hooks.stepDone(s, pts, this.idx)
@@ -188,11 +189,10 @@ export class Game {
   private end() {
     const arrival = this.now
     const kind = finishKind(arrival)
-    const skipped = this.steps.filter((s) => s.result === 'skipped').length
     const bonus = kind === 'onTheDot' ? 300 : kind === 'early' ? 100 : -20 * Math.round(arrival)
     this.score = Math.max(0, this.score + bonus)
     this.arrival = arrival
-    this.ending = { arrival, kind, stars: starsFor(arrival, skipped), skipped, bonus }
+    this.ending = { arrival, kind, stars: starsFor(arrival), bonus }
     sfx.arrive(kind)
     this.setPhase('end')
   }

@@ -38,9 +38,6 @@
   border-radius: 99px;
   min-width: 0;
 }
-.strip .row i.skip {
-  opacity: 0.25;
-}
 .strip .mark {
   position: absolute;
   top: 3px;
@@ -80,9 +77,12 @@
 .list em.r-perfect {
   color: var(--warm2);
 }
-.list em.r-late,
-.list em.r-skipped {
+.list em.r-late {
   color: var(--bad);
+}
+.list em small {
+  margin-left: 6px;
+  color: var(--warm2);
 }
 .list b {
   text-align: right;

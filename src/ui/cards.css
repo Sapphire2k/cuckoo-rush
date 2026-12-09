@@ -110,3 +110,7 @@
   background: rgba(126, 224, 161, 0.16);
   color: var(--good);
 }
+.tag.squeeze {
+  background: rgba(255, 196, 107, 0.16);
+  color: var(--warm2);
+}

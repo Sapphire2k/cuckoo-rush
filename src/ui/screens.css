@@ -1,8 +1,10 @@
 /* Buttons, toast, and the cards over the clock. */
+/* One button: Delay. A step ends only when it's done, so there is no Next. */
 .controls {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 12px;
+  grid-template-columns: 1fr;
+  width: min(100%, 320px);
+  margin: 0 auto;
 }
 .btn {
   border: 0;
