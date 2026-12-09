@@ -1,0 +1,21 @@
+{
+  "name": "cuckoo-on-the-dot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "author": "Sapphire2k",
+  "license": "MIT",
+  "description": "A small game about one morning, planned backward. Arrive on the dot.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "lines": "node scripts/check-lines.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  }
+}

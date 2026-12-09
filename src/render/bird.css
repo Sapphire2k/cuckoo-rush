@@ -1,0 +1,62 @@
+/* The perched cuckoo and its moods. */
+#perch {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: 50% 90%;
+}
+#perch.pop {
+  animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+#perch svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bird.urgent .body {
+  animation: shiver 0.5s ease-in-out infinite;
+  transform-origin: 100px 176px;
+}
+.bird.calm .body,
+.bird.sleepy .body {
+  animation: breathe 3.6s ease-in-out infinite;
+  transform-origin: 100px 176px;
+}
+.zz {
+  animation: zz 2.4s ease-in-out infinite;
+}
+.z2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes pop {
+  40% {
+    transform: translateY(-14%) scale(1.08);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.02, 0.985);
+  }
+}
+@keyframes shiver {
+  25% {
+    transform: translateX(-2px) rotate(-1.5deg);
+  }
+  75% {
+    transform: translateX(2px) rotate(1.5deg);
+  }
+}
+@keyframes zz {
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0c0617" />
+    <meta name="description" content="A small game about one morning, planned backward. Arrive on the dot." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>Cuckoo · On the Dot</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud" id="hud">
+        <div class="hud-l"><span class="k" id="h-by"></span><b class="num" id="h-target">8:30</b></div>
+        <div class="hud-c"><span class="k" id="h-day"></span><b class="num" id="h-score">0</b></div>
+        <div class="hud-r"><span class="k" id="h-status"></span><b class="num" id="h-eta">8:30</b></div>
+      </header>
+      <main id="stage">
+        <canvas id="cv"></canvas>
+        <div id="perch"></div>
+      </main>
+      <section class="stepbar" id="stepbar">
+        <div class="s-name" id="s-name"></div>
+        <div class="s-hint" id="s-hint"></div>
+        <div class="s-pips" id="s-pips"></div>
+      </section>
+      <footer class="controls" id="controls">
+        <button class="btn ghost" id="b-delay"><span id="b-delay-t"></span><i class="pips" id="b-delay-p"></i></button>
+        <button class="btn primary" id="b-next"></button>
+      </footer>
+      <div class="toast" id="toast" role="status"></div>
+      <section class="screen" id="screen"></section>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

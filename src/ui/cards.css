@@ -1,0 +1,93 @@
+/* The ride card and the arrival card. */
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 22px 18px 18px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #241640, #1a0f2e);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.card h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.muted {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.small {
+  font-size: 13px;
+}
+.rides {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ride {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 243, 214, 0.05);
+  color: var(--ink);
+  font: 700 16px var(--round);
+  text-align: left;
+  cursor: pointer;
+}
+.ride:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.ride:disabled {
+  opacity: 0.35;
+}
+.ride b {
+  grid-column: 2;
+}
+.r-ico {
+  grid-row: 1 / 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: rgba(255, 154, 60, 0.16) center / 20px no-repeat;
+}
+.r-ico::after {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 18px;
+}
+.r-walk::after {
+  content: '🚶';
+}
+.r-bike::after {
+  content: '🚲';
+}
+.r-taxi::after {
+  content: '🚕';
+}
+.r-rocket::after {
+  content: '🚀';
+}
+.r-at {
+  grid-column: 2;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.r-at em {
+  font-style: normal;
+  margin-left: 4px;
+}
+.r-cost {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  color: var(--warm2);
+  font-variant-numeric: tabular-nums;
+}
